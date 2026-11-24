@@ -1,0 +1,45 @@
+﻿@{
+
+    //C# CODE BLOCK
+    string PageTitle = "Route Academy";
+    int age = 22;
+    List<int> numbers = [1, 2, 3, 4, 5];
+
+
+}
+<!DOCTYPE html >
+<html>
+<head><title>@PageTitle</title></head>
+<body>
+    <h1>welcome on our website</h1>
+    <h2>@(age+1)</h2>
+    @if(age>=18){
+            <p>You Are An Adult</p>
+
+        }
+        else
+        {
+            <p>You Are Under 18</p>
+        }
+        <ul>
+            @foreach(int num in numbers)
+            {
+             <li>@num</li>   
+            }
+        </ul>
+
+
+        <a href="/Home/Index">Home</a>
+        <a asp-controller="Home" asp-action="Index">Home</a>
+
+        <environment include="Development">
+
+            <p>Running on Development</p>
+        </environment>
+
+    <environment exclude="Development">
+
+        <p>Running on Production</p>
+    </environment>
+    </body>
+</html>
