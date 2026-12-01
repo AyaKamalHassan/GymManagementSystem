@@ -30,5 +30,23 @@ namespace GymManagementSystem.Repositories
                 .AsNoTracking()
                 .FirstOrDefaultAsync(p => p.Id == id, ct);
         }
+
+        public async Task<int> UpdateAsync(Plan plan, CancellationToken ct = default)
+        {
+            _dbContext.Plans.Update(plan);//
+            try
+            {
+                return await _dbContext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                {
+                    Console.WriteLine(ex);
+                    return 0;
+
+
+                }
+            }
+        }
     }
 }
