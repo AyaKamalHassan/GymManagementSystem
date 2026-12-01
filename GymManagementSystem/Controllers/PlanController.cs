@@ -1,5 +1,6 @@
 ﻿using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories;
+using GymManagementSystem.ViewModels.PlanViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
@@ -17,15 +18,22 @@ namespace GymManagementSystem.Controllers
             _membershipRepository = membershipRepository;
         }
 
-        public IActionResult IndexTest()
-        {
-            return View();
-        }
-
-        public async Task<IActionResult> Index([FromServices] IPlanRepository planRepository)
+    
+        public async Task<IActionResult> Index()
         {
             var Plans = await _planRepository.GetAllPlansAsync();
-            return View(Plans);
+
+            var PlansViewModel = Plans.Select(p => new PlanViewModel()
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Price = p.Price,
+                DurationDays = p.DurationDays,
+                Description = p.Description,
+                IsActive = p.IsActive
+            });
+            
+            return View(PlansViewModel);
         }
 
         #region Edit
@@ -57,15 +65,22 @@ namespace GymManagementSystem.Controllers
                 TempData["ErrorMessage"] = "Plan Cann not Be Edit";
                 return RedirectToAction(nameof(Index));
             }
+            var planViewModel = new UpdatePlanViewModel()
+            {
+                Name=plan.Name,
+                Description=plan.Description,
+                Price=plan.Price,
+                DurationDays=plan.DurationDays
 
-            return View(plan);
+            };
+            return View(planViewModel);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Edit([FromRoute] int id, Plan UpdatedPlan, CancellationToken ct)
+        public async Task<IActionResult> Edit([FromRoute] int id, UpdatePlanViewModel UpdatedPlan, CancellationToken ct)
         {
             // Validate Model State
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
                 return View(UpdatedPlan);
             }
