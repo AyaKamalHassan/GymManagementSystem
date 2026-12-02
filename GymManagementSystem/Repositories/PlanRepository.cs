@@ -26,14 +26,12 @@ namespace GymManagementSystem.Repositories
             int id,
             CancellationToken ct = default)
         {
-            return await _dbContext.Plans
-                .AsNoTracking()
-                .FirstOrDefaultAsync(p => p.Id == id, ct);
+            return await _dbContext.Plans .FirstOrDefaultAsync(p => p.Id == id, ct);
         }
 
-        public async Task<int> UpdateAsync(Plan plan, CancellationToken ct = default)
+        public async Task<int> UpdateAsync( CancellationToken ct = default)
         {
-            _dbContext.Plans.Update(plan);//
+           // _dbContext.Plans.Update(plan);//
             try
             {
                 return await _dbContext.SaveChangesAsync(ct);

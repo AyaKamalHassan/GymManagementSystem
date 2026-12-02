@@ -1,5 +1,6 @@
 ﻿using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories;
+using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels.PlanViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
@@ -9,31 +10,27 @@ namespace GymManagementSystem.Controllers
 {
     public class PlanController : Controller
     {
-        private readonly IPlanRepository _planRepository;
-        private readonly IMembershipRepository _membershipRepository;
+        private readonly IPlanService _planService;
+        //private readonly IPlanRepository _planRepository;
+        //private readonly IMembershipRepository _membershipRepository;
 
-        public PlanController(IPlanRepository planRepository, IMembershipRepository membershipRepository)
+        //public PlanController(IPlanRepository planRepository, IMembershipRepository membershipRepository)
+        //{
+        //    _planRepository = planRepository;
+        //    _membershipRepository = membershipRepository;
+        //}
+        public PlanController(IPlanService planService)
         {
-            _planRepository = planRepository;
-            _membershipRepository = membershipRepository;
+            _planService = planService;
+            
         }
 
-    
+
         public async Task<IActionResult> Index()
         {
-            var Plans = await _planRepository.GetAllPlansAsync();
-
-            var PlansViewModel = Plans.Select(p => new PlanViewModel()
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Price = p.Price,
-                DurationDays = p.DurationDays,
-                Description = p.Description,
-                IsActive = p.IsActive
-            });
-            
-            return View(PlansViewModel);
+           
+            var PlansViewModels=await _planService.GetAllPlansAsync();
+            return View(PlansViewModels);
         }
 
         #region Edit
@@ -46,34 +43,14 @@ namespace GymManagementSystem.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            var plan = await _planRepository.GetPlanByIdAsync(id, ct);
-            if (plan == null)
-            {
-                TempData["ErrorMessage"] = "Plan Cann not Be Edit";
+            var planResult = await _planService.GetPlanToUpdateAsync(id,ct);
+            if (planResult == null) {
+
+                TempData["ErrorMessage"] = "This Plan Can Not Be Updated";
                 return RedirectToAction(nameof(Index));
             }
-
-            if (!plan.IsActive)
-            {
-                TempData["ErrorMessage"] = "Plan Cann not Be Edit";
-                return RedirectToAction(nameof(Index));
-            }
-
-            var hasActiveMembership = await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
-            if (hasActiveMembership)
-            {
-                TempData["ErrorMessage"] = "Plan Cann not Be Edit";
-                return RedirectToAction(nameof(Index));
-            }
-            var planViewModel = new UpdatePlanViewModel()
-            {
-                Name=plan.Name,
-                Description=plan.Description,
-                Price=plan.Price,
-                DurationDays=plan.DurationDays
-
-            };
-            return View(planViewModel);
+             
+            return View(planResult);
         }
 
         [HttpPost]
@@ -86,37 +63,21 @@ namespace GymManagementSystem.Controllers
                 return View(UpdatedPlan);
             }
 
-            var plan = await _planRepository.GetPlanByIdAsync(id, ct);
-            if (plan == null || !plan.IsActive)
+         var UpdatePlanResult= await _planService.UpdatePlanAsync(id, UpdatedPlan, ct);
+
+
+
+            if (UpdatePlanResult)
             {
-                TempData["ErrorMessage"] = "This plan can not be edit";
+                TempData["SuccessMessage"] = "Plan Updated Successfully";
                 return RedirectToAction(nameof(Index));
-            }
-
-            var HasActiveMembership = await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
-            if (HasActiveMembership)
-            {
-                TempData["ErrorMessage"] = "This plan can not be edit";
-                return RedirectToAction(nameof(Index));
-            }
-
-            plan.Price = UpdatedPlan.Price;
-            plan.Description = UpdatedPlan.Description;
-            plan.DurationDays = UpdatedPlan.DurationDays;
-            plan.UpdatedAt = DateTime.Now;
-
-            var result = await _planRepository.UpdateAsync(plan, ct);
-            if (result == 0)
-            {
-                ModelState.AddModelError(string.Empty, "plan failed to update");
-                return View(UpdatedPlan);
+               
             }
             else
             {
-              //  return View(UpdatedPlan); over posting => if post success =>Redirect 
+                ModelState.AddModelError(string.Empty, "plan failed to update");
+                return View(UpdatedPlan);
 
-                TempData["SuccessMessage"] = "Plan Updated Successfully";
-                return RedirectToAction(nameof(Index)); 
             }
         }
         #endregion

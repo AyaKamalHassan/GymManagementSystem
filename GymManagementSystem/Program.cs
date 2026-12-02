@@ -1,5 +1,7 @@
 using GymManagementSystem.Contexts;
 using GymManagementSystem.Repositories;
+using GymManagementSystem.Services.Classes;
+using GymManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -25,6 +27,8 @@ namespace GymManagementSystem
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 
             });
+
+            builder.Services.AddScoped<IPlanService, PlanService>();
             //builder.Services.AddKeyedScoped<IPlanRepository, PlanRepository>("First");
            // builder.Services.AddKeyedScoped<IPlanRepository, mockPlanRepository>("2nd");
 
