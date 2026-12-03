@@ -1,5 +1,6 @@
 using GymManagementSystem.Contexts;
-using GymManagementSystem.Repositories;
+using GymManagementSystem.Repositories.Classes;
+using GymManagementSystem.Repositories.Interfaces;
 using GymManagementSystem.Services.Classes;
 using GymManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -31,7 +32,8 @@ namespace GymManagementSystem
             builder.Services.AddScoped<IPlanService, PlanService>();
             //builder.Services.AddKeyedScoped<IPlanRepository, PlanRepository>("First");
            // builder.Services.AddKeyedScoped<IPlanRepository, mockPlanRepository>("2nd");
-
+           builder.Services.AddScoped<IMemberRepository,MemberRepository>();
+           builder.Services.AddScoped<IMemberService,MemberService>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

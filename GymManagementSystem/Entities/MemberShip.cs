@@ -16,7 +16,6 @@ namespace GymManagementSystem.Entities
         public Plan Plan { get; set; } = default!;
 
         [NotMapped]
-        public string Status => StartDate > DateTime.Now ? "UpComing" :
-            EndDate > DateTime.Now ? "Active" : "Expired";
+        public string Status => StartDate > DateTime.Now ? "UpComing" :EndDate > DateTime.Now ? "Active" : "Expired";
     }
 }

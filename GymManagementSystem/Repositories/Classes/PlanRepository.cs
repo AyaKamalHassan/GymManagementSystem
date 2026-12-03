@@ -1,9 +1,9 @@
-﻿
-using GymManagementSystem.Contexts;
+﻿using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
+using GymManagementSystem.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace GymManagementSystem.Repositories
+namespace GymManagementSystem.Repositories.Classes
 {
     public class PlanRepository : IPlanRepository
     {

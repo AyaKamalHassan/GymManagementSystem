@@ -1,7 +1,6 @@
-﻿
-using GymManagementSystem.Entities;
+﻿using GymManagementSystem.Entities;
 
-namespace GymManagementSystem.Repositories
+namespace GymManagementSystem.Repositories.Interfaces
 {
     public interface IPlanRepository
     {
