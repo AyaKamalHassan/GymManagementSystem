@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using GymManagementSystem.Entities;
+using GymManagementSystem.ViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
 using GymManagementSystem.ViewModels.PlanViewModels;
 
@@ -33,6 +34,14 @@ namespace GymManagementSystem.Profiles
             CreateMap<Plan, UpdatePlanViewModel>();
             CreateMap<UpdatePlanViewModel, Plan>().
             ForMember(des=>des.Name,options=>options.Ignore()) ;
+
+            CreateMap<CreateMemberViewModel, Member>().
+                ForMember(des => des.Address, opt => opt.MapFrom(src => new Address()
+                {
+                    City = src.City,
+                    Street = src.Street,
+                    BuildingNumber = src.BuildingNumber,
+                }));
 
 
         }

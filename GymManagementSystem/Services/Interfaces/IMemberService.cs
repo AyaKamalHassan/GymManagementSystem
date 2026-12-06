@@ -1,4 +1,5 @@
 ﻿using GymManagementSystem.Entities;
+using GymManagementSystem.ViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
 
 namespace GymManagementSystem.Services.Interfaces
@@ -10,6 +11,8 @@ namespace GymManagementSystem.Services.Interfaces
 
         //Get Member Details with plan [Active -Upcomming] if exist
         Task<MemberDetailsViewModel> GetMemberDetailsAsync(int memberId,CancellationToken ct);
+        //create member
+        Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct);
 
     }
 }

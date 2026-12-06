@@ -1,4 +1,6 @@
 ﻿using GymManagementSystem.Entities;
+using Microsoft.EntityFrameworkCore.Internal;
+using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Interfaces
 {
@@ -6,6 +8,8 @@ namespace GymManagementSystem.Repositories.Interfaces
     {
         Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct=default);
         Task<Member?> GetMemberByIdWithCurrentOrUpcommingMembershipAsync(int id,DateTime now, CancellationToken ct=default);
+        Task<int> AddAsync(Member model,CancellationToken ct =default);
+        Task<bool> AnyAsync(Expression<Func<Member, bool>> expression,CancellationToken ct=default);
     }
 
 }
