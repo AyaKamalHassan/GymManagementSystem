@@ -12,7 +12,7 @@
 </div>
 
 <form asp-action="Edit" method="post" class="card-r form-card" novalidate>
-<div asp-validation-summary ="ModelOnly" class="form-alert"> </div>
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
 
     <div class="form-section">
         <div class="form-grid">
@@ -71,11 +71,4 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-}
-
-@section ValidationScripts{ @* 
-<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
-<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script> *@
-
-<partial name="_ValidationScriptsPartial"/>
 }

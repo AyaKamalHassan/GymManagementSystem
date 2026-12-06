@@ -2,7 +2,7 @@
 {
     public enum Gender
     {
-        Fema=1,
+        Femal=1,
         Male
     }
 }
