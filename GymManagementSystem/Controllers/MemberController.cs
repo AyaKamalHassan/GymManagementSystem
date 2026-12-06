@@ -32,6 +32,20 @@ namespace GymManagementSystem.Controllers
             return View(member);
         }
 
+        //Creating Member 
+        #region Creat
+        [HttpGet]
+        public IActionResult Create()
+        {
+
+            return View();
+        }
+
+
+       // [HttpPost]
+
+        #endregion
+
 
     }
 }
