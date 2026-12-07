@@ -12,11 +12,13 @@ namespace GymManagementSystem.Services.Classes
     {
         private readonly IMemberRepository _memberRepository;
         private readonly IMapper _mapper;
+        private readonly IMembershipRepository _membershipRepository;
 
-        public MemberService(IMemberRepository memberRepository,IMapper mapper)
+        public MemberService(IMemberRepository memberRepository,IMapper mapper ,IMembershipRepository membershipRepository)
         {
             _memberRepository = memberRepository;
             _mapper = mapper;
+          _membershipRepository = membershipRepository;
         }
 
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct)
@@ -88,6 +90,22 @@ namespace GymManagementSystem.Services.Classes
             }
 
             //mapinng
+        }
+
+        public async Task<bool> RemoveMemberAsync(int id, CancellationToken ct)
+        {
+            //Check Active MemberShip
+            var HasActiveMemberShip=await _membershipRepository.AnyAsync(m=>m.MemberId==id&&m.EndDate>DateTime.Now,ct);
+
+            if(HasActiveMemberShip)
+            {
+                return false;
+            }
+
+            //remove
+            var member =await _memberRepository.FirstOrDefaultAsync(x=>x.Id==id,true,ct);
+        return await _memberRepository.DeleteAsync(member,ct)>0;
+
         }
 
         public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default)

@@ -15,6 +15,8 @@ namespace GymManagementSystem.Repositories.Interfaces
         Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> expression,bool tracking=false, CancellationToken ct = default);
         Task<int> UpdateAsync(CancellationToken ct=default);
 
+        Task<int>DeleteAsync(Member member,CancellationToken ct=default);
+
     }
 
 }
