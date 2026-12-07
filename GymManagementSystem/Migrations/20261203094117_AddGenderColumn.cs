@@ -8,6 +8,7 @@ namespace GymManagementSystem.Migrations
     public partial class AddGenderColumn : Migration
     {
         /// <inheritdoc />
+        /// 
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.RenameColumn(

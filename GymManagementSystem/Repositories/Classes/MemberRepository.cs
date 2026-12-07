@@ -1,6 +1,7 @@
 ﻿using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Interfaces;
+using GymManagementSystem.ViewModels.MemberViewModels;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
@@ -33,6 +34,16 @@ namespace GymManagementSystem.Repositories.Classes
            return await _dbContext.Members.AnyAsync(expression, ct);
         }
 
+        public Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> expression, bool tracking, CancellationToken ct)
+        {
+            IQueryable<Member> query = _dbContext.Members;
+            if(!tracking)
+              query= query.AsNoTracking();
+
+
+            return query.FirstOrDefaultAsync(expression, ct);
+        }
+
         public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
         {
             return await _dbContext.Members.AsNoTracking().ToListAsync(ct);
@@ -44,5 +55,20 @@ namespace GymManagementSystem.Repositories.Classes
             .OrderBy(ms=>ms.StartDate).Take(1)).ThenInclude(ms=>ms.Plan).FirstOrDefaultAsync(ms=>ms.Id==id,ct);
 
         }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
+             return  await  _dbContext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex) { 
+            Console.WriteLine(ex.ToString());
+                return 0;
+            }
+
+        }
+
+     
     }
 }

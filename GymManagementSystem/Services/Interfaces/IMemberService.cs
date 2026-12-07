@@ -13,6 +13,8 @@ namespace GymManagementSystem.Services.Interfaces
         Task<MemberDetailsViewModel> GetMemberDetailsAsync(int memberId,CancellationToken ct);
         //create member
         Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct);
+        Task<UpdateMemberViewModel?> GetMemberToUpdateAsync(int id, CancellationToken ct);
+        Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default);
 
     }
 }

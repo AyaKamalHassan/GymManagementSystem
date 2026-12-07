@@ -4,6 +4,7 @@ using GymManagementSystem.Repositories.Interfaces;
 using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
+using System.Security.Policy;
 
 namespace GymManagementSystem.Services.Classes
 {
@@ -70,6 +71,42 @@ namespace GymManagementSystem.Services.Classes
 
             //};
             return memberViewModel;
+        }
+
+        public async Task<UpdateMemberViewModel?> GetMemberToUpdateAsync(int id, CancellationToken ct)
+        {
+           //Get data=>repo
+          var member=await _memberRepository.FirstOrDefaultAsync(m=>m.Id==id,ct:ct);
+            if(member is not null)
+            {
+                return _mapper.Map<Member, UpdateMemberViewModel>(member);
+
+            }
+            else
+            {
+                return null;
+            }
+
+            //mapinng
+        }
+
+        public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default)
+        {
+            var EmailExist=await _memberRepository.AnyAsync(m=>m.Email==model.Email&&m.Id!=id);
+            if (EmailExist) return false;
+            var PhoneExist = await _memberRepository.AnyAsync(m => m.Phone == model.Phone && m.Id != id);
+            if (PhoneExist) return false;
+
+            //getmember
+            var member =await _memberRepository.FirstOrDefaultAsync(x => x.Id==id,true, ct);
+            if (member is null) { 
+            
+            return false;
+            }
+
+            _mapper.Map(model, member);
+            member.UpdatedAt = DateTime.Now;
+            return await _memberRepository.UpdateAsync(ct)>0;
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels;
+using GymManagementSystem.ViewModels.MemberViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagementSystem.Controllers
@@ -70,6 +71,42 @@ namespace GymManagementSystem.Controllers
         }
 
 
+        #endregion
+
+        #region Edit
+        [HttpGet]
+        public async Task<IActionResult> Edit([FromRoute]int id,CancellationToken ct) {
+
+            var member =await _memberService.GetMemberToUpdateAsync(id,ct);
+            if (member == null) {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            
+            }
+            else
+            {
+                return View(member);
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit([FromRoute]int id,UpdateMemberViewModel model,CancellationToken ct)
+        {
+            //modelstate
+            if(!ModelState.IsValid)
+                return View(model);
+            var result = await  _memberService.UpdateMemberAsync(id,model, ct);
+            if (result) {
+
+                TempData["SuccessMessage"] = "Member Updated";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                ModelState.AddModelError(string.Empty, "faild to update");
+                return View(model);
+            }
+        }
         #endregion
 
 
