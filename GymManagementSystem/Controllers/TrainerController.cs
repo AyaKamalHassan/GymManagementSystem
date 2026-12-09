@@ -69,7 +69,7 @@ namespace GymManagementSystem.Controllers
 
             if (member == null)
             {
-                TempData["ErrorMessage"] = "Member Not Found";
+                TempData["ErrorMessage"] = "trainer Not Found";
                 return RedirectToAction(nameof(Index));
 
             }
@@ -102,7 +102,7 @@ namespace GymManagementSystem.Controllers
             if (result)
             {
 
-                TempData["SuccessMessage"] = "Member Updated";
+                TempData["SuccessMessage"] = "Trainer Updated";
                 return RedirectToAction(nameof(Index));
             }
             else
@@ -113,6 +113,22 @@ namespace GymManagementSystem.Controllers
         }
         #endregion
 
+        #region Delete
+        [HttpGet]
+        public async Task<ActionResult> Delete([FromRoute] int id, CancellationToken ct)
+        {
+
+            var trainer = await _trainerService.GetTrainerDetailsAsync(id, ct:ct);
+            if (trainer == null)
+            {
+                TempData["ErrorMessage"] = "trainer Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(trainer);
+        }
+
+      
+        #endregion
 
     }
 }
