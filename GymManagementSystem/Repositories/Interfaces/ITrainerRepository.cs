@@ -10,6 +10,8 @@ namespace GymManagementSystem.Repositories.Interfaces
        Task<int> AddAsync(Trainer model, CancellationToken ct = default);
         Task<bool> AnyAsync(Expression<Func<Trainer, bool>> expression, CancellationToken ct = default);
         Task<Trainer?> FirstOrDefaultAsync(Expression<Func<Trainer,bool>>expression,bool tracking=false, CancellationToken ct = default);
+        Task<int> UpdateAsync(CancellationToken ct = default);
+
 
     }
 }

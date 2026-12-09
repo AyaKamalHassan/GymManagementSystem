@@ -41,7 +41,19 @@ namespace GymManagementSystem.Repositories.Classes
 
         public async Task<IEnumerable<Trainer>> GetAllTrainersAsync(CancellationToken ct = default)
         {
-           return await _dbContext.Trainers.AsNoTracking().ToListAsync(ct);
+            return await _dbContext.Trainers.AsNoTracking().ToListAsync(ct);
+        }
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await _dbContext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex.ToString());
+                return 0;
+            }
         }
     }
 }
