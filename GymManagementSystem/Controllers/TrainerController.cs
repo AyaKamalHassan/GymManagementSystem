@@ -27,7 +27,7 @@ namespace GymManagementSystem.Controllers
         public IActionResult Create()
         {
             return View();
-            
+
         }
 
 
@@ -42,7 +42,7 @@ namespace GymManagementSystem.Controllers
                 return View(model);
 
             }
-          
+
             //true=>redirect action Index
             var result = await _trainerService.CreateTrainerAsync(model, ct);
             if (result)
@@ -65,7 +65,7 @@ namespace GymManagementSystem.Controllers
         public async Task<IActionResult> Details([FromRoute] int id, CancellationToken ct)
         {
 
-            var member = await _trainerService.GetTrainerDetailsAsync(id, ct:ct);
+            var member = await _trainerService.GetTrainerDetailsAsync(id, ct: ct);
 
             if (member == null)
             {
@@ -76,6 +76,21 @@ namespace GymManagementSystem.Controllers
             return View(member);
         }
 
+        #endregion
+
+        #region Edit
+        [HttpGet]
+        public async Task<IActionResult> Edit([FromRoute]int id, CancellationToken ct = default)
+        {
+            var trainer = await _trainerService.GetTrainerToUpdateAsync(id, ct);
+            if (trainer is null)
+            {
+                TempData["ErrorMessage"] = "Trainer not found!";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(trainer);
+
+        }
         #endregion
 
 

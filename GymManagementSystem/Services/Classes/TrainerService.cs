@@ -49,6 +49,23 @@ namespace GymManagementSystem.Services.Classes
                 return null;
             return _mapper.Map<Trainer, TrainerDetailsViewModel>(trainer);
         }
+
+        public async Task<UpdateTrainerViewModel?> GetTrainerToUpdateAsync(int id, CancellationToken ct)
+        {
+            //Get data=>repo
+            var trainer = await _trainerRepository.FirstOrDefaultAsync(m => m.Id == id, ct: ct);
+            if (trainer is not null)
+            {
+            //mapinng
+                return _mapper.Map<Trainer, UpdateTrainerViewModel>(trainer);
+
+            }
+            else
+            {
+                return null;
+            }
+
+        }
     }
     }
 

@@ -81,6 +81,13 @@ namespace GymManagementSystem.Profiles
                     City = src.City
                 }))
                 .ForMember(dest => dest.HireDate, opt => opt.MapFrom(_ => DateTime.Now));
+
+
+
+            CreateMap<Trainer, UpdateTrainerViewModel>()
+               .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+               .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street))
+               .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City));
         }
     }
 }
