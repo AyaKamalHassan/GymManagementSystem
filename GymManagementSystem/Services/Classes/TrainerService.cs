@@ -68,6 +68,13 @@ namespace GymManagementSystem.Services.Classes
 
         }
 
+       
+        public async Task<bool> RemovetrainerAsync(int id, CancellationToken ct)
+        {
+            var trainer = await _trainerRepository.FirstOrDefaultAsync(x => x.Id == id, true, ct);
+            return await _trainerRepository.DeleteAsync(trainer, ct) > 0;
+        }
+
         public async Task<bool> UpdateTrainerAsync(int id, UpdateTrainerViewModel model, CancellationToken ct = default)
         {
             var emailExist = await _trainerRepository.AnyAsync(t => t.Email == model.Email, ct);

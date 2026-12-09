@@ -12,6 +12,8 @@ namespace GymManagementSystem.Services.Interfaces
         Task<UpdateTrainerViewModel?> GetTrainerToUpdateAsync(int id, CancellationToken ct);
 
         Task<bool> UpdateTrainerAsync(int id, UpdateTrainerViewModel model, CancellationToken ct = default);
+        Task<bool> RemovetrainerAsync(int id, CancellationToken ct);
+
 
     }
 }
