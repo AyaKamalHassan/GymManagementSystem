@@ -60,6 +60,24 @@ namespace GymManagementSystem.Controllers
 
         #endregion
 
+        #region Details
+
+        public async Task<IActionResult> Details([FromRoute] int id, CancellationToken ct)
+        {
+
+            var member = await _trainerService.GetTrainerDetailsAsync(id, ct:ct);
+
+            if (member == null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+
+            }
+            return View(member);
+        }
+
+        #endregion
+
 
     }
 }

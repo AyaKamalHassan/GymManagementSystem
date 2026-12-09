@@ -10,7 +10,6 @@ namespace GymManagementSystem.Repositories.Classes
     {
 
         private readonly GymDbContext _dbContext;
-
         public TrainerRepository(GymDbContext dbContext)
         {
             _dbContext = dbContext;
@@ -33,6 +32,11 @@ namespace GymManagementSystem.Repositories.Classes
         public async Task<bool> AnyAsync(Expression<Func<Trainer, bool>> expression, CancellationToken ct = default)
         {
             return await _dbContext.Trainers.AnyAsync(expression, ct);
+        }
+
+        public async Task<Trainer?> FirstOrDefaultAsync(Expression<Func<Trainer, bool>> expression, bool tracking = false, CancellationToken ct = default)
+        {
+            return await _dbContext.Trainers.FirstOrDefaultAsync(expression, ct);
         }
 
         public async Task<IEnumerable<Trainer>> GetAllTrainersAsync(CancellationToken ct = default)
