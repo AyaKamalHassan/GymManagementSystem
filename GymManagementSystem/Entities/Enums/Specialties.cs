@@ -1,6 +1,6 @@
 ﻿namespace GymManagementSystem.Entities.Enums
 {
-    public enum Specialtiescs
+    public enum Specialties
     {
         GeneralFitness=1,
         Yoga,

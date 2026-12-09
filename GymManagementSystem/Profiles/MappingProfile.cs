@@ -3,6 +3,7 @@ using GymManagementSystem.Entities;
 using GymManagementSystem.ViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
 using GymManagementSystem.ViewModels.PlanViewModels;
+using GymManagementSystem.ViewModels.TrainerViewModels;
 
 namespace GymManagementSystem.Profiles
 {
@@ -56,6 +57,14 @@ namespace GymManagementSystem.Profiles
                     dest.Address.Street = src.Street;
                     //dest.UpdatedAt = DateTime.UtcNow;
                 });
+
+
+            #region Trainer
+            CreateMap<Trainer, TrainerViewModel>();
+
+
+
+            #endregion
         }
     }
 }

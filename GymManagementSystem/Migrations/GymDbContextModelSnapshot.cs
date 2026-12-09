@@ -11,8 +11,6 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace GymManagementSystem.Migrations
 {
-
-
     [DbContext(typeof(GymDbContext))]
     partial class GymDbContextModelSnapshot : ModelSnapshot
     {
@@ -255,7 +253,7 @@ namespace GymManagementSystem.Migrations
                         .HasMaxLength(11)
                         .HasColumnType("varchar");
 
-                    b.Property<int>("Specialtiescs")
+                    b.Property<int>("Specialties")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("UpdatedAt")
