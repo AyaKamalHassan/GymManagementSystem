@@ -1,5 +1,4 @@
 ﻿using GymManagementSystem.Services.Interfaces;
-using GymManagementSystem.ViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
 using Microsoft.AspNetCore.Mvc;
 
@@ -45,7 +44,7 @@ namespace GymManagementSystem.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> Create(CreateMemberViewModel model,CancellationToken ct)
+        public async Task<IActionResult> Create(CreateMemberViewModel model, CancellationToken ct)
         {
             //model state?
             if (!ModelState.IsValid)

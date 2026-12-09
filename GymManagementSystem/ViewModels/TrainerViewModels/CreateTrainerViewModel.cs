@@ -1,11 +1,10 @@
 ﻿using GymManagementSystem.Entities.Enums;
 using System.ComponentModel.DataAnnotations;
 
-namespace GymManagementSystem.ViewModels
+namespace GymManagementSystem.ViewModels.TrainerViewModels
 {
-    public class CreateMemberViewModel
+    public class CreateTrainerViewModel
     {
-
         [Required(ErrorMessage = "Name is required")]
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contain letters and spaces")]
@@ -33,6 +32,11 @@ namespace GymManagementSystem.ViewModels
         [Required(ErrorMessage = "Gender is required")]
         [EnumDataType(typeof(Gender), ErrorMessage = "Gender is required")]
         public Gender Gender { get; set; }
+
+
+        [Required(ErrorMessage = "Specialty is required")]
+        [EnumDataType(typeof(Specialties), ErrorMessage = "Please choose a valid specialty")]
+        public Specialties Specialties { get; set; }
 
         [Required(ErrorMessage = "Building number is required")]
         [Range(1, 9000, ErrorMessage = "Building number must be between 1 and 9000")]

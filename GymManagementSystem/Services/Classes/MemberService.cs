@@ -2,7 +2,6 @@
 using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Interfaces;
 using GymManagementSystem.Services.Interfaces;
-using GymManagementSystem.ViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
 using System.Security.Policy;
 

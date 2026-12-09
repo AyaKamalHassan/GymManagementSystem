@@ -1,4 +1,5 @@
 ﻿using GymManagementSystem.Entities;
+using GymManagementSystem.ViewModels.MemberViewModels;
 using GymManagementSystem.ViewModels.TrainerViewModels;
 
 namespace GymManagementSystem.Services.Interfaces
@@ -6,5 +7,6 @@ namespace GymManagementSystem.Services.Interfaces
     public interface ITrainerService
     {
         Task<IEnumerable<TrainerViewModel>> GetAllTrainersAsync(CancellationToken ct = default);
+        Task<bool> CreateTrainerAsync(CreateTrainerViewModel model, CancellationToken ct = default);
     }
 }

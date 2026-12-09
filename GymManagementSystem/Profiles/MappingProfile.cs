@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using GymManagementSystem.Entities;
-using GymManagementSystem.ViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
 using GymManagementSystem.ViewModels.PlanViewModels;
 using GymManagementSystem.ViewModels.TrainerViewModels;
@@ -61,7 +60,13 @@ namespace GymManagementSystem.Profiles
 
             #region Trainer
             CreateMap<Trainer, TrainerViewModel>();
-
+            CreateMap<CreateTrainerViewModel, Trainer>().
+                ForMember(des => des.Address, opt => opt.MapFrom(src => new Address()
+                {
+                    City = src.City,
+                    Street = src.Street,
+                    BuildingNumber = src.BuildingNumber,
+                }));
 
 
             #endregion
