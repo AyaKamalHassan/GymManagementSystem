@@ -40,6 +40,7 @@ namespace GymManagementSystem
             #region Trainer
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             #endregion
 
             builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile()));

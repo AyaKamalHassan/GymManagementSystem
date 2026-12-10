@@ -33,7 +33,7 @@ namespace GymManagementSystem.Services.Classes
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct)
         {
-            var members =await _memberRepository.GetAllMembersAsync(ct);
+            var members =await _memberRepository.GetAllAsync(ct);
 
             //map
             //return members.Select(m => new MemberViewModel()

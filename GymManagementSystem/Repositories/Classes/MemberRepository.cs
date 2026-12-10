@@ -7,63 +7,20 @@ using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Classes
 {
-    public class MemberRepository : IMemberRepository
+    public class MemberRepository :GenericRepository<Member>, IMemberRepository
     {
-        private readonly GymDbContext _dbContext;
 
-        public MemberRepository(GymDbContext dbContext)
+        public MemberRepository(GymDbContext dbContext):base(dbContext) 
         {
-            _dbContext = dbContext;
         }
 
-        public async Task<int> AddAsync(Member model, CancellationToken ct = default)
-        {
-            _dbContext.Members.Add(model);
-            try
-            {
-               return await _dbContext.SaveChangesAsync();
-            }
-            catch (DbUpdateException ex) { 
-            Console.WriteLine(ex);
-                return 0;
-            }
-        }
+      
 
-        public async Task<bool> AnyAsync(Expression<Func<Member, bool>> expression, CancellationToken ct = default)
-        {
-           return await _dbContext.Members.AnyAsync(expression, ct);
-        }
-
-        public async Task<int> DeleteAsync(Member member, CancellationToken ct = default)
-        {
-
-            _dbContext.Members.Remove(member);
-            try
-            {
-                return await  _dbContext.SaveChangesAsync(ct);
-            }
-            catch (DbUpdateException ex)
-            {
-                Console.WriteLine(ex.ToString());
-                return 0;
-            }
-
-        }
-
-        public Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> expression, bool tracking, CancellationToken ct)
-        {
-            IQueryable<Member> query = _dbContext.Members;
-            if(!tracking)
-              query= query.AsNoTracking();
+       
+      
 
 
-            return query.FirstOrDefaultAsync(expression, ct);
-        }
-
-        public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
-        {
-            return await _dbContext.Members.AsNoTracking().ToListAsync(ct);
-        }
+    
 
         public async Task<Member?> GetMemberByIdWithCurrentOrUpcommingMembershipAsync(int id,DateTime now, CancellationToken ct = default)
         {
@@ -72,19 +29,6 @@ namespace GymManagementSystem.Repositories.Classes
 
         }
 
-        public async Task<int> UpdateAsync(CancellationToken ct = default)
-        {
-            try
-            {
-             return  await  _dbContext.SaveChangesAsync(ct);
-            }
-            catch (DbUpdateException ex) { 
-            Console.WriteLine(ex.ToString());
-                return 0;
-            }
-
-        }
-
-     
+      
+        }     
     }
-}

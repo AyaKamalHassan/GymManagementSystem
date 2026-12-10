@@ -36,7 +36,7 @@ namespace GymManagementSystem.Services.Classes
 
         public async Task<IEnumerable<TrainerViewModel>> GetAllTrainersAsync(CancellationToken ct = default)
         {
-            var trainers = await _trainerRepository.GetAllTrainersAsync(ct);
+            var trainers = await _trainerRepository.GetAllAsync(ct);
             return _mapper.Map<IEnumerable<TrainerViewModel>>(trainers);
         }
 
