@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Classes;
 using GymManagementSystem.Repositories.Interfaces;
 using GymManagementSystem.Services.Interfaces;
@@ -40,5 +41,33 @@ namespace GymManagementSystem.Services.Classes
             var plans = await _planRepository.GetAllAsync(p => p.IsActive, ct);
             return _mapper.Map<IEnumerable<PlanSelectListViewModel>>(plans);
         }
+        public async Task<bool> CreateMembershipAsync(CreateMembershipViewModel model, CancellationToken ct = default)
+        {
+            if (!await _memberRepository.AnyAsync(m => m.Id == model.MemberId, ct))
+                return false;
+
+            var plan = await _planRepository.GetPlanByIdAsync(model.PlanId, ct);
+            if (plan is null || !plan.IsActive)
+                return false;
+
+            if (model.StartDate.Date < DateTime.Today)
+                return false;
+
+            var latestEndDate = await _membershipRepository.GetLatestMembershipEndDateForMemberAsync(model.MemberId, ct);
+            if (latestEndDate.HasValue && model.StartDate < latestEndDate.Value)
+            {
+                model.StartDate = latestEndDate.Value.AddDays(1);
+            }
+
+            var entity = new MemberShip()
+            {
+                MemberId = model.MemberId,
+                PlanId = model.PlanId,
+                StartDate = model.StartDate,
+                EndDate = model.StartDate.AddDays(plan.DurationDays)
+            };
+            return await _membershipRepository.AddAsync(entity, ct) > 0;
+        }
+
     }
 }

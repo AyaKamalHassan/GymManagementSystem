@@ -7,6 +7,8 @@ namespace GymManagementSystem.Repositories.Interfaces
     {
         Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> condition, CancellationToken ct = default);
         Task<IEnumerable<MemberShip>> GetAllMembershipsWithMemberAndPlanAsync(CancellationToken ct = default);
+        Task<int> AddAsync(MemberShip membership, CancellationToken ct = default);
+        Task<DateTime?> GetLatestMembershipEndDateForMemberAsync(int memberId, CancellationToken ct = default);
 
     }
 }

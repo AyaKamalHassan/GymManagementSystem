@@ -1,6 +1,7 @@
 ﻿using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Interfaces;
+using GymManagementSystem.ViewModels.MembershipViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
@@ -14,14 +15,7 @@ namespace GymManagementSystem.Repositories.Classes
         {
         }
 
-      
-
-       
-      
-
-
-    
-
+        
         public async Task<Member?> GetMemberByIdWithCurrentOrUpcommingMembershipAsync(int id,DateTime now, CancellationToken ct = default)
         {
          return await   _dbContext.Members.AsNoTracking().Include(m=>m.MemberSubscriptions.Where(ms=>ms.EndDate> now)
