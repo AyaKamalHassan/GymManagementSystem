@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using GymManagementSystem.Entities;
+using GymManagementSystem.ViewModels.MembershipViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
 using GymManagementSystem.ViewModels.PlanViewModels;
 using GymManagementSystem.ViewModels.TrainerViewModels;
@@ -13,6 +14,7 @@ namespace GymManagementSystem.Profiles
             MapMember();
             MapPlan();
             MapTrainer();
+            MapMembership();
         }
 
         private void MapMember()
@@ -96,6 +98,10 @@ namespace GymManagementSystem.Profiles
                     dest.Address.Street = src.Street;
                     dest.Address.City = src.City;
                 });
+        }
+        private void MapMembership()
+        {
+            CreateMap<MemberShip, MembershipViewModel>();
         }
     }
 }

@@ -36,6 +36,7 @@ namespace GymManagementSystem
            // builder.Services.AddKeyedScoped<IPlanRepository, mockPlanRepository>("2nd");
            builder.Services.AddScoped<IMemberRepository,MemberRepository>();
            builder.Services.AddScoped<IMemberService,MemberService>();
+            builder.Services.AddScoped<IMembershipService, MembershipService>();
 
             #region Trainer
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
