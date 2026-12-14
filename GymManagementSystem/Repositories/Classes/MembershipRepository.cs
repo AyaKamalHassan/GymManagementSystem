@@ -6,17 +6,12 @@ using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Classes
 {
-    public class MembershipRepository : IMembershipRepository 
+    public class MembershipRepository : GenericRepository<MemberShip>, IMembershipRepository 
     {
-        private readonly GymDbContext _dbContext;
-        public MembershipRepository( GymDbContext dbContext)
+        public MembershipRepository(GymDbContext dbContext) : base(dbContext)
         {
-            _dbContext = dbContext;
         }
-        public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> condition, CancellationToken ct = default)
-        {
-            return await _dbContext.MemberShips.AnyAsync(condition, ct);
-        }
+      
 
         public async Task<IEnumerable<MemberShip>> GetAllMembershipsWithMemberAndPlanAsync(CancellationToken ct = default)
         {
@@ -28,19 +23,7 @@ namespace GymManagementSystem.Repositories.Classes
                 .ToListAsync(ct);
         }
 
-        public async Task<int> AddAsync(MemberShip membership, CancellationToken ct = default)
-        {
-            _dbContext.MemberShips.Add(membership);
-            try
-            {
-                return await _dbContext.SaveChangesAsync(ct);
-            }
-            catch (DbUpdateException ex)
-            {
-                Console.WriteLine(ex);
-                return 0;
-            }
-        }
+      
         public async Task<DateTime?> GetLatestMembershipEndDateForMemberAsync(int memberId, CancellationToken ct = default)
         {
             return await _dbContext.MemberShips
